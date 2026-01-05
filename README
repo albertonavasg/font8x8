@@ -49,7 +49,8 @@ Renderer
 To visualize the font, a simple renderer is included in render.c
 
     $ gcc render.c -o render
-    $ ./render 65
+
+    $ ./render basic 65
       XX    
      XXXX   
     XX  XX  
@@ -57,6 +58,14 @@ To visualize the font, a simple renderer is included in render.c
     XXXXXX  
     XX  XX  
     XX  XX
+
+    $ ./render greek 43
+    XX      
+     XX     
+      XX    
+      XXX   
+     XX XX  
+    XX   XX 
 
 Credits
 =======

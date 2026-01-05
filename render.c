@@ -1,11 +1,25 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-#include "font8x8_basic.h"
+#include "font8x8.h"
 
 void usage(char *exec) {
-    printf("Usage: %s <char_code>\n", exec);
-    printf("       <char_code> Decimal character code between 0 and 127\n");
+    printf("Usage: %s <group> <char_code>\n", exec);
+    printf("       <group> Set of characters: basic, control, ext_latin, greek, box, block, hiragana, misc, sga\n");
+    printf("       <char_code> Decimal character code inside the group\n");
+}
+
+void invalid_char(int ord, char *group, int group_size, char *exec) {
+    printf("Group: %s\n", group);
+    printf("Range: 0 - %i\n", group_size - 1);
+    printf("Invalid character code: %i\n\n", ord);
+    usage(exec);
+}
+
+void invalid_group(char *group, char *exec) {
+    printf("Unknown group: %s\n", group);
+    usage(exec);
 }
 
 void render(char *bitmap) {
@@ -22,18 +36,83 @@ void render(char *bitmap) {
 }
 
 int main(int argc, char **argv) {
+    char *exec = argv[0];
     int ord;
-    if (argc != 2) {
-        usage(argv[0]);
+    char *group;
+    int group_size;
+    char *bitmap;
+    if (argc != 3) {
+        usage(exec);
         return 1;
     }
-    ord = atoi(argv[1]);
-    if (ord > 127 || ord < 0) {
-        usage(argv[0]);
-        return 2;
+    group = argv[1];
+    ord = atoi(argv[2]);
+    if (strcmp (group, "basic") == 0) {
+        group_size = sizeof(font8x8_basic) / sizeof(font8x8_basic[0]);
+        if (ord > group_size || ord < 0) {
+            invalid_char(ord, group, group_size, exec);
+            return 2;
+        }
+        bitmap = font8x8_basic[ord];
+    } else if (strcmp (group, "control") == 0) {
+        group_size = sizeof(font8x8_control) / sizeof(font8x8_control[0]);
+        if (ord > group_size || ord < 0) {
+            invalid_char(ord, group, group_size, exec);
+            return 2;
+        }
+        bitmap = font8x8_control[ord];
+    } else if (strcmp (group, "ext_latin") == 0) {
+        group_size = sizeof(font8x8_ext_latin) / sizeof(font8x8_ext_latin[0]);
+        if (ord > group_size || ord < 0) {
+            invalid_char(ord, group, group_size, exec);
+            return 2;
+        }
+        bitmap = font8x8_ext_latin[ord];
+    } else if (strcmp (group, "greek") == 0) {
+        group_size = sizeof(font8x8_greek) / sizeof(font8x8_greek[0]);
+        if (ord > group_size || ord < 0) {
+            invalid_char(ord, group, group_size, exec);
+            return 2;
+        }
+        bitmap = font8x8_greek[ord];
+    } else if (strcmp (group, "box") == 0) {
+        group_size = sizeof(font8x8_box) / sizeof(font8x8_box[0]);
+        if (ord > group_size || ord < 0) {
+            invalid_char(ord, group, group_size, exec);
+            return 2;
+        }
+        bitmap = font8x8_box[ord];
+    } else if (strcmp (group, "block") == 0) {
+        group_size = sizeof(font8x8_block) / sizeof(font8x8_block[0]);
+        if (ord > group_size || ord < 0) {
+            invalid_char(ord, group, group_size, exec);
+            return 2;
+        }
+        bitmap = font8x8_block[ord];
+    } else if (strcmp (group, "hiragana") == 0) {
+        group_size = sizeof(font8x8_hiragana) / sizeof(font8x8_hiragana[0]);
+        if (ord > group_size || ord < 0) {
+            invalid_char(ord, group, group_size, exec);
+            return 2;
+        }
+        bitmap = font8x8_hiragana[ord];
+    } else if (strcmp (group, "misc") == 0) {
+        group_size = sizeof(font8x8_misc) / sizeof(font8x8_misc[0]);
+        if (ord > group_size || ord < 0) {
+            invalid_char(ord, group, group_size, exec);
+            return 2;
+        }
+        bitmap = font8x8_misc[ord];
+    } else if (strcmp (group, "sga") == 0) {
+        group_size = sizeof(font8x8_sga) / sizeof(font8x8_sga[0]);
+        if (ord > group_size || ord < 0) {
+            invalid_char(ord, group, group_size, exec);
+            return 2;
+        }
+        bitmap = font8x8_sga[ord];
+    } else {
+        invalid_group(group, exec);
     }
-    char *bitmap = font8x8_basic[ord];
-    
     render(bitmap);
     return 0;
 }
